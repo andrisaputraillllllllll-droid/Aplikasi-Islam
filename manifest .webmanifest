@@ -1,0 +1,12 @@
+{
+  "name": "Aplikasi Islam",
+  "short_name": "Al-Qur'an",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04202a",
+  "theme_color": "#174a44",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
