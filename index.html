@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aplikasi Islam</title>
+<style>
+body{margin:0;font-family:sans-serif;color:#fff;background:linear-gradient(rgba(4,32,42,.72),rgba(4,32,42,.85)),url(https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=900&q=70) center/cover scroll #04202a}
+.top{text-align:center;padding:64px 20px 8px;position:relative}
+.premium{position:absolute;top:14px;right:14px;background:linear-gradient(90deg,#f6c453,#d99a16);color:#5a3b00;border:0;border-radius:20px;padding:8px 14px;font-weight:800;cursor:pointer}
+.kali{font-size:42px;color:#e8c66a;text-shadow:0 2px 12px #000;margin:14px 0}
+.jam{font-size:34px;font-weight:800}
+.grid{width:88%;margin:20px auto}
+.grid button{display:block;width:100%;margin:13px 0;padding:16px;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.75);border-radius:12px;font-weight:700;letter-spacing:1px;font-size:15px;cursor:pointer}
+.page{position:fixed;inset:0;background:#f6f6f6;color:#111;overflow:auto;display:none;z-index:9}
+.head{display:flex;align-items:center;gap:14px;padding:15px 16px;background:#fff;font-size:19px;font-weight:800}
+.head button{background:none;border:0;font-size:24px;cursor:pointer;color:inherit}
+.hijau{background:#174a44!important;color:#fff!important}
+.tabs{display:flex;background:#fff;border-bottom:1px solid #ddd}
+.tabs button{flex:1;padding:14px;border:0;background:#fff;font-weight:800;color:#111;cursor:pointer}
+.tabs button.on{border-bottom:3px solid #111}
+#q{width:92%;margin:14px 4%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.card{background:#fff;border-radius:14px;margin:12px 16px;padding:15px 16px;box-shadow:0 2px 8px rgba(0,0,0,.08);display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}
+.num{width:36px;height:36px;border:1px solid #999;display:flex;align-items:center;justify-content:center;flex:none}
+.btn{display:block;width:92%;margin:12px 4%;padding:14px;border:2px solid #111;background:#fff;border-radius:10px;font-weight:800;cursor:pointer}
+.ayat{padding:16px;border-bottom:1px solid #eee;background:#fff;cursor:pointer}
+.ar{direction:rtl;text-align:right;font-size:var(--fa,26px);line-height:2}
+.lt{font-size:var(--fl,16px)}
+.tr{font-size:var(--ft,16px)}
+body.noLatin .lt{display:none}
+body.noTerjemahan .tr{display:none}
+body.modeGelap #baca,body.modeGelap #read{background:#111;color:#fff}
+body.modeGelap .ayat{background:#111;color:#fff}
+body.modeGelap .lt,body.modeGelap .tr{color:#ddd}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:100}
+.mcard{background:#fff;color:#111;width:88%;max-width:420px;border-radius:20px;padding:20px}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.foot button{padding:10px 16px;border-radius:8px;font-weight:800;border:0;background:none;color:#0f766e;font-size:16px;cursor:pointer}
+.rOpt{display:flex;gap:18px;align-items:center;padding:15px 4px;font-size:18px;cursor:pointer}
+.radio{width:26px;height:26px;border:2px solid #999;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.radio.on{border-color:#0f766e}
+.radio.on:after{content:"";width:14px;height:14px;background:#0f766e;border-radius:50%}
+.sec{color:#0f766e;font-weight:800;padding:18px 16px 6px}
+.prow{padding:13px 16px;border-bottom:1px solid #eee;background:#fff;cursor:pointer}
+.prow b{font-weight:500;font-size:17px}
+.prow small{display:block;color:#888;margin-top:3px;line-height:1.4}
+.prowFlex{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.sw{position:relative;width:48px;height:28px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#ccc;border-radius:20px;transition:.2s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 4px #999}
+.sw input:checked+span{background:#0f766e}
+.sw input:checked+span:before{transform:translateX(20px)}
+.aboutRow{display:flex;gap:16px;align-items:center}
+.aboutRow .ic{font-size:28px;width:36px;text-align:center;flex:none}
+.tjHead{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff;font-weight:800;font-size:19px}
+.tjSw{background:#fff;color:#333;border-radius:20px;padding:5px 12px;font-size:12px;min-width:54px;text-align:center;cursor:pointer}
+.tjSw.off{opacity:.55}
+.tjBody{padding:14px 16px;line-height:1.65;background:#fff;font-size:16px}
+.tjEx{text-align:right;font-size:26px;padding:10px 16px 18px;background:#fff;direction:rtl}
+.jrow{display:flex;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #eee;background:#fff}
+.jrow.next{background:#e6f4ea;font-weight:800}
+.premBtn{display:block;width:92%;margin:14px 4%;padding:16px;background:#7ac74f;color:#fff;border:0;border-radius:14px;font-weight:800;font-size:17px;cursor:pointer}
+.premBtn small{display:block;font-weight:400;margin-top:4px}
+.compass{width:250px;height:250px;border:3px solid #111;border-radius:50%;margin:26px auto;position:relative;background:#fff}
+.needle{position:absolute;left:50%;top:9%;width:4px;height:41%;background:red;transform-origin:bottom;transform:translateX(-50%) rotate(-65deg)}
+.amRow{display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border-bottom:1px solid #eee}
+.amDl{width:46px;height:46px;border-radius:50%;border:2px solid #333;background:#fff;font-size:20px;flex:none;cursor:pointer}
+</style></head><body>
+
+<div id="beranda">
+<div class="top"><button class="premium" onclick="pg('premium')">♛ Go Premium</button>
+<div class="kali">ٱلْقُرْآنُ ٱلْكَرِيمُ</div>
+<div id="tgl"></div><div class="jam" id="jam"></div><div id="next">Memuat jadwal...</div></div>
+<div class="grid">
+<button onclick="openBaca('surah')">BACA QUR'AN</button>
+<button onclick="openBaca('bookmark')">TERAKHIR BACA</button>
+<button onclick="openBaca('surah');setTimeout(function(){q.focus()},300)">PENCARIAN</button>
+<button onclick="openJadwal()">JADWAL SHOLAT</button>
+<button onclick="pg('pengaturan')">PENGATURAN</button>
+</div></div>
+
+<div class="page" id="baca">
+<div class="head"><button onclick="pg('beranda')">‹</button>Baca Qur'an</div>
+<div class="tabs"><button data-t="surah" class="on" onclick="tab('surah')">SURAH</button><button data-t="juz" onclick="tab('juz')">JUZ</button><button data-t="bookmark" onclick="tab('bookmark')">BOOKMARK</button></div>
+<div id="tSurah"><input id="q" placeholder="Cari surah..."><div id="list">Memuat 114 surah...</div></div>
+<div id="tJuz" style="display:none"><div id="juzList"></div></div>
+<div id="tBookmark" style="display:none">
+<div class="card" style="cursor:default"><span>Masuk dengan Google</span><button onclick="modal('Masuk ke Aplikasi','Masuk untuk menyimpan otomatis data terakhir baca dan bookmark anda ke cloud kami, jadi bisa dibuka lagi di HP lain.','Masuk')" style="background:#fff;border:1px solid #ccc;border-radius:20px;padding:9px 16px;font-weight:800;cursor:pointer"><span style="color:#ea4335">G</span> Masuk Google</button></div>
+<div style="padding:6px 16px"><b>Terakhir Baca</b></div>
+<div class="card" onclick="bacaTerakhir()"><span id="last">Belum ada terakhir baca</span><span>›</span></div>
+<div style="padding:6px 16px"><b>Bookmark Saya</b></div><div id="bmList"></div>
+</div>
+<div id="read" style="display:none;background:#fff">
+<div style="display:flex;gap:10px;padding:12px"><button class="btn" style="margin:0" onclick="read.style.display='none';tSurah.style.display='block'">Kembali</button><button class="btn" style="margin:0" onclick="addBm()">Bookmark</button></div>
+<h2 id="readT" style="text-align:center"></h2><div id="readB"></div></div>
+</div>
+
+<div class="page" id="jadwal">
+<div class="head"><button onclick="pg('beranda')">‹</button>Jadwal Sholat</div>
+<div style="padding:12px 18px"><b>Baru, Karawang ⌄</b><div id="tgl2" style="color:#555"></div></div>
+<div id="jadwalList"></div>
+<button onclick="pg('qiblat')" style="background:#111;color:#fff;border:0;border-radius:24px;padding:13px 22px;font-weight:800;margin:14px;cursor:pointer">🕋 QIBLAT</button>
+</div>
+
+<div class="page" id="qiblat">
+<div class="head"><button onclick="pg('jadwal')">‹</button>Arah Qiblat</div>
+<div class="compass"><div style="position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:28px">🕋</div><div class="needle"></div><div style="position:absolute;top:45%;left:46%;font-weight:800">U</div></div>
+<h2 style="text-align:center">Qiblat 295,06° dari Utara</h2>
+<p style="text-align:center;color:#555">Jarak ke Ka'bah ± 7995 KM</p>
+<p style="text-align:center;color:#999;font-size:14px;padding:0 20px">Angka ini untuk daerah Karawang. Kompas live HP belum aktif.</p>
+<div class="card" style="cursor:default"><span>Baru, Karawang</span><b>295,06°</b></div>
+</div>
+
+<div class="page" id="pengaturan">
+<div class="head hijau"><button onclick="pg('beranda')">‹</button>Pengaturan</div>
+<div class="sec">Tampilan</div>
+<div class="prow" id="rowTema"><b>Tema Aplikasi</b><small id="temaVal">Terang</small></div>
+<div class="prow" id="rowMode"><b>Mode Baca Qur'an</b><small id="modeVal">Selalu Tanya</small></div>
+<div class="sec">Arabic</div>
+<div class="prow" id="rowRasm"><b>Jenis Penulisan Arabic</b><small id="rasmVal">IndoPak (Asia)</small></div>
+<div class="prow" id="rowTajwid"><b>Tajwid Berwarna</b><small>Mengaktifkan dan menonaktifkan tajwid berwarna serta penjelasannya</small></div>
+<div class="prow" id="rowFa"><b>Ukuran Font Arabic</b><small id="faVal">26 px</small></div>
+<div class="sec">Latin (Transliterasi)</div>
+<div class="prow prowFlex"><div><b>Aktifkan Latin</b><small>Perlihatkan latin (transliterasi) Qur'an</small></div><label class="sw"><input type="checkbox" id="tgLatin" checked><span></span></label></div>
+<div class="prow" id="rowFl"><b>Ukuran Font Latin</b><small id="flVal">16 px</small></div>
+<div class="sec">Terjemahan</div>
+<div class="prow prowFlex"><div><b>Aktifkan Terjemahan</b><small>Perlihatkan terjemahan Qur'an Bahasa Indonesia</small></div><label class="sw"><input type="checkbox" id="tgTerjemahan" checked><span></span></label></div>
+<div class="prow" id="rowPenerjemah"><b>Penerjemah</b><small>Kemenag-RI</small></div>
+<div class="prow" id="rowFt"><b>Ukuran Font Terjemahan</b><small id="ftVal">16 px</small></div>
+<div class="prow prowFlex"><div><b>Kata Demi Kata</b><small>Aktifkan terjemahan Qur'an perkata (fitur ini masih versi beta)</small></div><label class="sw"><input type="checkbox" id="tgKata"><span></span></label></div>
+<div class="sec">Audio Murattal</div>
+<div class="prow" id="rowQori"><b>Qori Murattal</b><small id="qoriVal">Mishary Rashid</small></div>
+<div class="prow" id="rowAudioMgr"><b>Audio Manager</b><small>Unduh dan hapus audio murattal di HP kamu</small></div>
+<div class="sec">Lainnya</div>
+<div class="prow" id="rowAksi"><b>Aksi Popup Ayat</b><small id="aksiVal">Diklik</small></div>
+<div class="prow prowFlex"><div><b>Biarkan Layar Menyala</b><small>Biarkan layar tetap menyala ketika membaca Qur'an</small></div><label class="sw"><input type="checkbox" id="tgLayar"><span></span></label></div>
+<div class="prow prowFlex"><div><b>Layar Penuh</b><small>Aktifkan layar penuh (tanpa notifbar)</small></div><label class="sw"><input type="checkbox" id="tgFull"><span></span></label></div>
+<div class="sec">Tentang Aplikasi</div>
+<div class="prow aboutRow" id="rowPremium"><div class="ic" style="color:#22c55e">✔</div><div><b>Premium</b><small>Membuat pengalaman lebih baik</small></div></div>
+<div class="prow aboutRow" id="rowRating"><div class="ic" style="color:#0f766e">★</div><div><b>Beri Rating</b><small>Berikan rating aplikasi ini di Play Store</small></div></div>
+<div class="prow aboutRow" onclick="pg('infoPrivasi')"><div class="ic" style="color:#0f766e">ⓘ</div><div><b>Informasi &amp; Privasi</b><small>Informasi &amp; kebijakan privasi aplikasi</small></div></div>
+<div class="sec" style="text-align:center">Kontak Kami</div>
+<div style="text-align:center;font-size:28px;padding:8px 0 30px;color:#b0925a"><span onclick="modal('Kontak Kami','Email: andrisaputraillllllllll@gmail.com','OK')" style="cursor:pointer">📷</span> &nbsp; <span onclick="modal('Kontak Kami','Email: andrisaputraillllllllll@gmail.com','OK')" style="cursor:pointer">✉</span> &nbsp; <span onclick="modal('Kontak Kami','Email: andrisaputraillllllllll@gmail.com','OK')" style="cursor:pointer">🌐</span></div>
+</div>
+
+<div class="page" id="tajwid">
+<div class="head hijau"><button onclick="pg('pengaturan')">‹</button>Pengaturan Tajwid</div>
+<div id="tajwidBody"></div>
+</div>
+
+<div class="page" id="audioMgr">
+<div class="head hijau"><button onclick="pg('pengaturan')">‹</button><span style="flex:1">Audio Manager</span><button onclick="hapusAm()" style="font-size:22px">🗑</button><button onclick="downloadTerpilih()" style="font-size:24px">⬇</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#fff;border-bottom:1px solid #eee">
+<span style="width:26px"></span>
+<div style="text-align:center;cursor:pointer" onclick="gantiQori()"><b style="font-size:18px">Qori Murattal</b><br><span id="amQoriName" style="color:#888;font-size:17px">Mishary Rashid</span></div>
+<input type="checkbox" id="amAll" style="width:26px;height:26px;accent-color:#0f766e">
+</div>
+<div id="amList"></div><div style="height:80px"></div>
+</div>
+
+<div class="page" id="premium" style="background:#fff">
+<div class="head hijau"><button onclick="pg('pengaturan')">‹</button>Premium</div>
+<div style="text-align:center;padding:20px 16px 6px"><div style="width:76px;height:76px;background:#0f766e;border-radius:16px;margin:auto;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px">القرآن</div></div>
+<div style="padding:10px 22px;line-height:1.6;font-size:16px">
+<p>• <b>Apa Kelebihan Versi Premium?</b><br>Tanpa iklan dan mendukung pengembangan aplikasi ini ke depan.</p>
+<p>• <b>Ada Berapa Tipe Premium?</b></p>
+<p style="margin-left:18px">○ <b>Berlangganan Perbulan:</b> Premium selama satu bulan, bisa dibatalkan kapan saja.<br>○ <b>Berlangganan Pertahun:</b> Premium selama satu tahun, bisa dibatalkan kapan saja.<br>○ <b>Pembelian Satu Kali:</b> Premium selamanya, sekali bayar.</p>
+<p>• <b>Bagaimana Cara Pembayarannya?</b><br>Pembayaran hanya bisa melalui Google Play, setelah aplikasi ini terbit di Play Store.</p>
+</div>
+<button class="premBtn" onclick="modal('Premium','Pembayaran segera hadir setelah aplikasi terbit di Play Store.','OK')">Berlangganan Perbulan<small>Rp 4.000/bulan.</small></button>
+<button class="premBtn" onclick="modal('Premium','Pembayaran segera hadir setelah aplikasi terbit di Play Store.','OK')">Berlangganan Pertahun<small>Rp 30.000/tahun.</small></button>
+<button class="premBtn" onclick="modal('Premium','Pembayaran segera hadir setelah aplikasi terbit di Play Store.','OK')">Pembelian Satu Kali<small>Rp 99.000 untuk selamanya.</small></button>
+</div>
+
+<div class="page" id="infoPrivasi">
+<div class="head hijau"><button onclick="pg('pengaturan')">‹</button>Informasi &amp; Privasi</div>
+<div class="prow" onclick="pg('infoApp')"><b>ⓘ Informasi Aplikasi</b><small>Info, Tips &amp; FAQ tentang aplikasi ini</small></div>
+<div class="prow" onclick="pg('privasi')"><b>🔒 Kebijakan Privasi</b><small>Kebijakan privasi aplikasi ini</small></div>
+<div class="prow" onclick="modal('Aplikasi Lain','Install aplikasi kami yang lain. Segera hadir.','OK')"><b>▦ Aplikasi Lain</b><small>Install aplikasi kami yang lain</small></div>
+<div class="prow" onclick="bagikan()"><b>⎇ Bagikan Aplikasi</b><small>Beritahu teman tentang aplikasi Qur'an ini</small></div>
+</div>
+
+<div class="page" id="infoApp" style="background:#fff">
+<div class="head hijau"><button onclick="pg('infoPrivasi')">‹</button>Info Aplikasi<span style="margin-left:auto">★</span></div>
+<div style="padding:18px;line-height:1.7;font-size:16px">
+<p><b>Assalamu'alaikum Warohmatullohi Wabarokatuhu.</b> Sebelum pakai aplikasi ini lebih dalam, baca halaman ini dulu ya biar gak tanya hal yang sudah ada jawabannya di sini.</p>
+<p>Penulisan default di aplikasi ini IndoPak yang familiar di Indonesia. Ada juga Utsmani seperti mushaf Madinah. Bedanya hanya tanda baca, bunyi tetap sama. Pengaturannya di Pengaturan, Jenis Penulisan Arabic.</p>
+<p><b>Sejarah singkat Rasm</b><br>Dulu huruf Arab belum ada titik dan tanda bacanya. Titik mulai dikenal lewat Yahya bin Ya'mar dan Nashr bin Ashim, murid Abu al-Aswad Duali, supaya orang non Arab tidak salah baca saat Islam makin luas.</p>
+<p><b>Tips &amp; FAQ</b></p>
+<p>• <b>Kenapa Terakhir Baca tidak otomatis?</b><br>Terakhir Baca ditandai manual. Klik ayatnya lalu pilih Tandai Terakhir Baca. Kalau otomatis, ayat yang cuma dibuka sebentar buat cek arti bisa nimpa posisi terakhir kamu yang sebenarnya.</p>
+<p>• <b>Awalan Juz kok beda?</b><br>Awalan juz memang beda antar mushaf, misalnya Juz 4, 7, 11, 14, 20, 21, dan Juz 23. Aplikasi ini ikut patokan mushaf yang umum dipakai.</p>
+<p>• <b>Nama Surat ke 76 kok Al-Insan bukan Ad-Dahr?</b><br>Surat 76 memang punya dua nama, Al-Insan dan Ad-Dahr. Sama seperti Surat 40 ada yang tulis Ghafir ada yang Al-Mu'min, dan Surat 111 ada yang Al-Lahab ada yang Al-Masad.</p>
+<p>• <b>Surat At-Taubah kok tidak ada Bismillah?</b><br>Karena memang dari aslinya Surat At-Taubah tidak diawali Bismillah. Bisa dicek di mushaf cetak.</p>
+<p>• <b>Kenapa Tajwid Berwarna tidak jalan?</b><br>Biasanya karena HP mengaktifkan Teks Kontras Tinggi di Pengaturan, Aksesibilitas, atau ukuran Teks di HP terlalu besar. Matikan kontras tinggi dan kembalikan ukuran teks ke standar.</p>
+<p>• <b>Beberapa Terjemahan sulit dimengerti?</b><br>Terjemahan Kemenag RI itu harfiyah, kata diterjemahkan kata per kata. Ada juga tafsiriyah yang menerjemahkan plus maksudnya. Kalau masih sulit, tanya ustadz di sekitar ya.</p>
+<p>• <b>Audio Murattal tidak bisa diputar?</b><br>Di aplikasi web ini audio diambil dari internet dan disimpan di cache browser, bukan di SDCard. Kalau berhenti biasanya jaringan kurang stabil. Coba lagi pakai WiFi yang stabil.</p>
+<p>• <b>Bagaimana cara menghapus Bookmark?</b><br>Tekan dan tahan agak lama bookmark yang mau dihapus sampai muncul konfirmasi.</p>
+<p><b>Sumber Data</b><br>Isi Qur'an, latin, dan terjemahan dari API equran.id. Jadwal sholat dari API Aladhan. Gambar latar dari Unsplash. Audio murattal dari Islamic Network.</p>
+<p>Aplikasi digital ini jangan dijadikan rujukan 100%. Tetap utamakan mushaf cetak, karena data ketikan pasti ada kemungkinan salah ketik. Kalau nemu salah, lapor ke andrisaputraillllllllll@gmail.com dengan subjek Revisi Aplikasi Islam, tulis nama surat, nomor ayat, yang salah apa dan yang benar apa.</p>
+<p>Kalau suka aplikasi ini, kasih rating bintang 5 di Play Store nanti, dan bagikan ke keluarga lewat Bagikan Aplikasi.</p>
+<p><b>Kontak Kami</b><br>Email: andrisaputraillllllllll@gmail.com</p>
+<p>Terima kasih.<br><b>Wassalamu'alaikum Warohmatullohi Wabarokatuhu.</b></p>
+</div></div>
+
+<div class="page" id="privasi" style="background:#fff">
+<div class="head hijau"><button onclick="pg('infoPrivasi')">‹</button>Kebijakan Privasi</div>
+<div style="padding:20px;line-height:1.7;text-align:center;font-size:16px">
+<div style="font-size:64px">🔒</div>
+<p>Saat kamu pakai aplikasi ini, kamu mempercayakan informasi kamu kepada kami. Kebijakan ini menjelaskan data apa yang dipakai aplikasi dan kenapa, dengan bahasa sesederhana mungkin.</p>
+<div style="text-align:left">
+<p><b>Mengumpulkan Informasi Perangkat</b><br>Aplikasi ini tidak memakai Firebase Analytics. Aplikasi hanya memakai lokasi kalau kamu izinkan, untuk jadwal sholat dan arah kiblat. Kalau tidak diizinkan, jadwal memakai Karawang sebagai contoh.</p>
+<p><b>Mengumpulkan Informasi Akun</b><br>Saat ini belum ada login beneran. Tombol Masuk dengan Google hanya menampilkan info. Terakhir Baca dan Bookmark tersimpan di HP kamu sendiri, belum ke cloud. Kalau nanti login beneran ditambahkan, halaman ini akan diperbarui.</p>
+<p><b>Memerlukan Informasi Lokasi</b><br>Aplikasi ini memerlukan lokasi kalau kamu mengizinkannya, saat membuka Jadwal Sholat atau Qiblat, supaya jadwal dihitung sesuai titik kamu berada. Koordinat tidak disimpan di server kami. Kalau memakai API jadwal, nama kota atau koordinat dikirim ke penyedia jadwal hanya untuk mengambil waktu sholat.</p>
+<p><b>Memerlukan Akses Penyimpanan</b><br>Aplikasi ini menyimpan Terakhir Baca, Bookmark, Pengaturan, dan cache audio di penyimpanan HP kamu sendiri lewat localStorage dan cache browser. Aplikasi tidak membaca foto, file, atau data lain di HP kamu.</p>
+<p><b>Informasi Keamanan</b><br>Data di aplikasi ini sebisa mungkin dijaga dengan koneksi HTTPS ke API penyedia Qur'an dan jadwal. Karena Terakhir Baca dan Bookmark masih tersimpan di perangkat, jaga HP kamu seperti biasa.</p>
+<p><b>Data dari Internet</b><br>Isi Qur'an dan terjemahan diambil dari API equran.id, jadwal sholat dari Aladhan, audio dari Islamic Network. HP harus internet pas mau baca, muat jadwal, atau putar audio yang belum terunduh.</p>
+<p><b>Kontak</b><br>Email: andrisaputraillllllllll@gmail.com</p>
+<p><i>Terakhir direvisi pada 22 Desember 2026.</i></p>
+</div></div></div>
+
+<div class="modal" id="modal"><div class="mcard"><h3 id="mT"></h3><p id="mB"></p><div class="foot" id="mFoot"><button id="mOk">OK</button><button id="mBatal">Batal</button></div></div></div>
+<div class="modal" id="radioModal" style="align-items:flex-start;padding-top:14vh"><div class="mcard" style="border-radius:24px"><h3 id="rT" style="margin-top:4px"></h3><div id="rOpts"></div><div style="text-align:right"><button id="rBatal" style="background:none;border:0;color:#0f766e;font-weight:800;font-size:17px;padding:8px;cursor:pointer">Batal</button></div></div></div>
+
+<div id="amPlayer" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#174a44;color:#fff;padding:14px 16px;z-index:100000;justify-content:space-between;align-items:center">
+<span id="amNow" style="font-weight:700"></span>
+<span><button id="amPlayBtn" style="background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer">⏸</button>
+<button id="amCloseBtn" style="background:none;border:0;color:#fff;font-size:20px;margin-left:10px;cursor:pointer">✕</button></span></div>
+
+<script>
+const $=i=>document.getElementById(i);
+const JZ=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,46],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,16],[51,31],[58,1],[67,1],[78,1]];
+const JML_ARR="7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6".split(',').map(Number);
+const QORI={'Hani Ar-Rifai':'ar.hanirifai','Mishary Rashid':'ar.alafasy','Fares Abbad':'ar.faresabbad','Mahmud Khalil Al-Husary':'ar.husarymujawwad','Maher Al-Muaiqly':'ar.mahermuaiqly','Saad Al-Ghamdi':'ar.saadalghamdi','Muhammad Jebril':'ar.muhammadjibreel','Abdul Rahman Al-Sudais':'ar.abdulrahmanalsudais'};
+let ST=Object.assign({tema:'Terang',modeBaca:'Selalu Tanya',rasm:'IndoPak (Asia)',latin:true,terjemahan:true,kata:false,arab:26,latinSize:16,terjemahanSize:16,qori:'Mishary Rashid',aksi:'Diklik',tj:{ghunnah:true,bighunnah:true,bilaghunnah:true,mitslain:true,iqlab:true,ikhfa:true,syafawi:true,qalqalah:true}},JSON.parse(localStorage.stg||'{}'));
+let S=[],CUR=null,MODALFN=null,RCANCEL=null,WL=null;
+function simpanST(){localStorage.stg=JSON.stringify(ST)}
+function juzOf(s,a){let j=1;JZ.forEach(function(z,i){if(s>z[0]||(s==z[0]&&a>=z[1]))j=i+1});return j}
+function globalAyat(s,a){let g=a;for(let i=0;i<s-1;i++)g+=JML_ARR[i];return g}
+function pg(id){document.querySelectorAll('.page').forEach(function(x){x.style.display=x.id==id?'block':'none'});$('beranda').style.display=id=='beranda'?'block':'none';window.scrollTo(0,0)}
+function modal(t,b,ok,fn,flip){
+ mT.textContent=t;mB.textContent=b;mOk.textContent=ok||'OK';mBatal.textContent='Batal';
+ mOk.style.color='#0f766e';mBatal.style.color='#0f766e';
+ mFoot.style.flexDirection=flip?'row-reverse':'row';
+ MODALFN=fn||null; modal.style.display='flex';
+}
+mBatal.onclick=function(){modal.style.display='none'};
+mOk.onclick=function(){modal.style.display='none';if(MODALFN)MODALFN()};
+function openRadio(title,opts,cur,cb,cancelCb){
+ rT.textContent=title;
+ rOpts.innerHTML=opts.map(function(o){return '<div class="rOpt" data-v="'+o+'"><span class="radio '+(o==cur?'on':'')+'"></span>'+o+'</div>'}).join('');
+ radioModal.style.display='flex'; RCANCEL=cancelCb||null;
+ rOpts.querySelectorAll('.rOpt').forEach(function(el){el.onclick=function(){radioModal.style.display='none';cb(el.dataset.v)}});
+}
+rBatal.onclick=function(){radioModal.style.display='none';if(RCANCEL)RCANCEL()};
+function applyST(){
+ document.body.classList.toggle('noLatin',!ST.latin);
+ document.body.classList.toggle('noTerjemahan',!ST.terjemahan);
+ let gelap=ST.tema=='Gelap'||(ST.tema=='Mengikuti Perangkat'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ document.body.classList.toggle('modeGelap',gelap);
+ document.documentElement.style.setProperty('--fa',ST.arab+'px');
+ document.documentElement.style.setProperty('--fl',ST.latinSize+'px');
+ document.documentElement.style.setProperty('--ft',ST.terjemahanSize+'px');
+ tgLatin.checked=ST.latin;tgTerjemahan.checked=ST.terjemahan;tgKata.checked=ST.kata;
+ temaVal.textContent=ST.tema;modeVal.textContent=ST.modeBaca;rasmVal.textContent=ST.rasm;
+ faVal.textContent=ST.arab+' px';flVal.textContent=ST.latinSize+' px';ftVal.textContent=ST.terjemahanSize+' px';
+ qoriVal.textContent=ST.qori;aksiVal.textContent=ST.aksi;
+ let aq=$('amQoriName'); if(aq)aq.textContent=ST.qori;
+ simpanST();
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyST);
+
+// Baca Qur'an
+function tab(t){
+ document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.t==t)});
+ tSurah.style.display=t=='surah'?'block':'none';tJuz.style.display=t=='juz'?'block':'none';tBookmark.style.display=t=='bookmark'?'block':'none';read.style.display='none';
+ if(t=='bookmark')renderBm();
+}
+function openBaca(t){pg('baca');tab(t||'surah');loadSurah()}
+function loadSurah(){
+ if(S.length)return;
+ fetch('https://equran.id/api/v2/surat').then(r=>r.json()).then(function(j){S=j.data;renderSurah('');renderJuz()}).catch(function(){list.innerHTML='<div class="card">Cek internet dulu ya</div>'});
+}
+function renderSurah(q){
+ list.innerHTML=S.filter(function(s){return !q||s.namaLatin.toLowerCase().indexOf(q.toLowerCase())>-1}).map(function(s){
+  return '<div class="card" onclick="openSurah('+s.nomor+')"><div class="num">'+s.nomor+'</div><div style="flex:1"><b>'+s.namaLatin+'</b><br><small style="color:#777">'+(s.tempatTurun||'Mekah')+' • '+s.jumlahAyat+' Ayat</small></div><div style="font-size:20px">'+s.nama+'</div><div style="color:#0f766e;font-size:22px">⬇</div></div>';
+ }).join('')||'<div class="card">Tidak ketemu</div>';
+}
+function renderJuz(){
+ juzList.innerHTML=JZ.map(function(z,i){
+  let s=S[z[0]-1];
+  return '<div class="card" onclick="openJuz('+(i+1)+')"><div><b>Juz '+(i+1)+'</b><br><small style="color:#777">Mulai di: '+(s?s.namaLatin:'')+' ayat '+z[1]+'</small></div><span>›</span></div>';
+ }).join('');
+}
+function openJuz(j){let s=S.find(function(x){return juzOf(x.nomor,1)==j});if(s)openSurah(s.nomor)}
+q.oninput=function(){renderSurah(q.value)};
+function renderRead(n,s,data,mode){
+ if(mode=='Per Halaman'){
+  readB.innerHTML='<div class="ar" style="padding:16px;line-height:2.2">'+data.ayat.map(function(a){return a.teksArab+' ﴿'+a.nomorAyat+'﴾'}).join(' ')+'</div>'+
+  data.ayat.map(function(a){return '<div class="ayat" style="cursor:default"><b>'+a.nomorAyat+'</b><p class="tr">'+a.teksIndonesia+'</p></div>'}).join('');
+ }else{
+  readB.innerHTML=data.ayat.map(function(a){
+   return '<div class="ayat" onclick="pickAyat('+n+','+a.nomorAyat+')"><b>'+a.nomorAyat+'</b><div class="ar">'+a.teksArab+'</div><p class="lt"><i>'+a.teksLatin+'</i></p><p class="tr">'+a.teksIndonesia+'</p></div>';
+  }).join('');
+ }
+ applyST(); $('baca').scrollTop=0;
+}
+function openSurah(n){
+ let s=S.find(function(x){return x.nomor==n}); if(!s)return;
+ tab('surah'); tSurah.style.display='none'; read.style.display='block'; CUR=n;
+ readT.textContent=n+'. '+s.namaLatin; readB.innerHTML='<p style="padding:16px">Memuat bacaan...</p>';
+ fetch('https://equran.id/api/v2/surat/'+n).then(r=>r.json()).then(function(j){
+  if(ST.modeBaca=='Selalu Tanya'){
+   openRadio("Mode Baca Qur'an",['Baris Per Ayat','Per Halaman'],'Baris Per Ayat',function(v){renderRead(n,s,j.data,v)},function(){renderRead(n,s,j.data,'Baris Per Ayat')});
+  }else renderRead(n,s,j.data,ST.modeBaca);
+ }).catch(function(){readB.textContent='Cek internet dulu ya'});
+}
+function pickAyat(surat,ayat){
+ let s=S.find(function(x){return x.nomor==surat});
+ modal('Tandai Terakhir Baca','Jadikan QS. '+(s?s.namaLatin:'')+' ayat '+ayat+' sebagai terakhir baca kamu?','Tandai',function(){
+  localStorage.tb_last=JSON.stringify({n:surat,ayat:ayat,nama:s?s.namaLatin:'',at:new Date().toLocaleString('id-ID')});
+  renderBm(); alert('Terakhir baca ditandai');
+ });
+}
+function addBm(){
+ if(!CUR)return;
+ let bm=JSON.parse(localStorage.tb_bm||'[]');
+ if(bm.some(function(x){return x.n==CUR}))return alert('Udah di bookmark');
+ let s=S.find(function(x){return x.nomor==CUR});
+ bm.push({n:CUR,nama:s?s.namaLatin:''}); localStorage.tb_bm=JSON.stringify(bm); alert('Masuk bookmark');
+}
+function hapusBm(idx){
+ let bm=JSON.parse(localStorage.tb_bm||'[]'); if(!bm[idx])return;
+ modal('Hapus Bookmark','Hapus bookmark '+bm[idx].nama+'?','Hapus',function(){bm.splice(idx,1);localStorage.tb_bm=JSON.stringify(bm);renderBm()});
+}
+function renderBm(){
+ let l=JSON.parse(localStorage.tb_last||'null');
+ last.textContent=l?('QS. '+l.nama+' '+l.n+': Ayat '+(l.ayat||1)+' (Juz: '+juzOf(l.n,l.ayat||1)+')'):'Belum ada terakhir baca';
+ let bm=JSON.parse(localStorage.tb_bm||'[]');
+ bmList.innerHTML=bm.length?bm.map(function(b,i){
+  return '<div class="card bmItem" data-i="'+i+'" onclick="openSurah('+b.n+')"><b>'+b.n+'. '+b.nama+'</b><span>BACA</span></div>';
+ }).join(''):'<div class="card">Belum ada bookmark</div>';
+ document.querySelectorAll('.bmItem').forEach(function(c){
+  let idx=+c.dataset.i,timer=null;
+  c.oncontextmenu=function(e){e.preventDefault();hapusBm(idx)};
+  c.ontouchstart=function(){timer=setTimeout(function(){hapusBm(idx)},700)};
+  c.ontouchend=function(){clearTimeout(timer)};
+ });
+}
+function bacaTerakhir(){
+ let l=JSON.parse(localStorage.tb_last||'null');
+ if(!l)return modal('Terakhir Baca','Belum ada terakhir baca. Buka satu surat, klik ayatnya, lalu pilih Tandai Terakhir Baca ya.','OK');
+ modal('Terakhir Baca','QS. '+l.nama+' '+l.n+': Ayat '+(l.ayat||1)+' (Juz: '+juzOf(l.n,l.ayat||1)+') • '+l.at,'BACA',function(){openSurah(l.n)});
+}
+
+// Jadwal Sholat
+let JADWAL_OK=false;
+function loadJadwal(){
+ fetch('https://api.aladhan.com/v1/timingsByCity?city=Karawang&country=Indonesia&method=20').then(r=>r.json()).then(function(j){
+  let t=j.data.timings,now=new Date().toTimeString().slice(0,5),done=false;
+  jadwalList.innerHTML=[['Imsak',t.Imsak],['Subuh',t.Fajr],['Terbit',t.Sunrise],['Dzuhur',t.Dhuhr],['Ashar',t.Asr],['Maghrib',t.Maghrib],['Isya',t.Isha]].map(function(x){
+   let nxt=!done&&x[1]>now; if(nxt)done=true;
+   return '<div class="jrow '+(nxt?'next':'')+'"><span>'+x[0]+'</span><span>'+x[1]+' 🔔</span></div>';
+  }).join('');
+  next.textContent='Subuh '+t.Fajr+' • Dzuhur '+t.Dhuhr+' • Ashar '+t.Asr+' • Maghrib '+t.Maghrib+' • Isya '+t.Isha;
+  JADWAL_OK=true;
+ }).catch(function(){jadwalList.innerHTML='<div class="card">Cek internet dulu ya</div>'});
+}
+function openJadwal(){pg('jadwal');if(!JADWAL_OK)loadJadwal()}
+
+// Pengaturan
+rowTema.onclick=function(){openRadio('Tema Aplikasi',['Terang','Gelap','Mengikuti Perangkat'],ST.tema,function(v){ST.tema=v;applyST()})};
+rowMode.onclick=function(){openRadio("Mode Baca Qur'an",['Baris Per Ayat','Per Halaman','Selalu Tanya'],ST.modeBaca,function(v){ST.modeBaca=v;applyST()})};
+rowRasm.onclick=function(){openRadio('Jenis Penulisan Arabic',['IndoPak (Asia)','Utsmani (Madinah)'],ST.rasm,function(v){ST.rasm=v;applyST()})};
+rowTajwid.onclick=function(){pg('tajwid')};
+function setFont(k){
+ let judul=k=='arab'?'Ukuran Font Arabic':(k=='latin'?'Ukuran Font Latin':'Ukuran Font Terjemahan');
+ let cur=k=='arab'?ST.arab:(k=='latin'?ST.latinSize:ST.terjemahanSize);
+ openRadio(judul,['12','14','16','18','20','22','24','26','28'],String(cur),function(v){
+  let n=parseInt(v);
+  if(k=='arab')ST.arab=n; else if(k=='latin')ST.latinSize=n; else ST.terjemahanSize=n;
+  applyST();
+ });
+}
+rowFa.onclick=function(){setFont('arab')};
+rowFl.onclick=function(){setFont('latin')};
+rowFt.onclick=function(){setFont('terjemahan')};
+tgLatin.onchange=function(){ST.latin=tgLatin.checked;applyST()};
+tgTerjemahan.onchange=function(){ST.terjemahan=tgTerjemahan.checked;applyST()};
+tgKata.onchange=function(){ST.kata=tgKata.checked;simpanST()};
+rowPenerjemah.onclick=function(){modal('Penerjemah','Kemenag-RI. Pilihan penerjemah lain segera hadir.','OK')};
+function gantiQori(){
+ openRadio('Qori Murattal',Object.keys(QORI),ST.qori,function(v){ST.qori=v;applyST()});
+}
+rowQori.onclick=gantiQori;
+rowAudioMgr.onclick=function(){pg('audioMgr');renderAm()};
+rowAksi.onclick=function(){openRadio('Aksi Popup Ayat',['Diklik','Tekan Lama'],ST.aksi,function(v){ST.aksi=v;applyST()})};
+tgLayar.onchange=async function(){
+ if(tgLayar.checked){try{WL=await navigator.wakeLock.request('screen')}catch(e){modal('Layar Menyala','HP kamu tidak mendukung fitur layar menyala.','OK');tgLayar.checked=false}}
+ else if(WL){WL.release();WL=null}
+};
+tgFull.onchange=function(){
+ if(tgFull.checked){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){})}
+ else if(document.fullscreenElement)document.exitFullscreen();
+};
+rowPremium.onclick=function(){pg('premium')};
+rowRating.onclick=function(){
+ modal('Beri Rating','Berikan review tentang aplikasi ini di Play Store, bintang ke lima adalah review terbaik. Tekan tombol "Lanjut" untuk ke Play Store.','Lanjut',function(){
+  window.open('https://play.google.com/store/apps/details?id=com.contoh.aplikasiislam','_blank');
+ },true);
+};
+function bagikan(){
+ let data={title:'Aplikasi Islam',text:'Baca Qur\'an lengkap 30 juz, Jadwal Sholat, dan Qiblat di Aplikasi Islam',url:location.href};
+ if(navigator.share)navigator.share(data).catch(function(){});
+ else modal('Bagikan Aplikasi','Copy link ini lalu kirim ke teman: '+location.href,'OK');
+}
+
+// Pengaturan Tajwid
+const RULES=[
+{id:'ghunnah',nama:'Ghunnah',warna:'#f59e0b',s:102,a:7,txt:'Kalau ada Nun bertasydid atau Mim bertasydid, bunyinya ditahan sambil berdengung sekitar 2 harakat, baru hurufnya disebut jelas.',ex:'ثُمَّ <span style="color:#f59e0b;font-weight:800">لَتَرَوُنَّهَا</span> عَيْنَ الْيَقِينِ'},
+{id:'bighunnah',nama:'Idgham Bighunnah',warna:'#9333ea',s:99,a:7,txt:'Nun mati atau tanwin bertemu Ya, Nun, Mim, atau Wau. Nun atau tanwinnya dilebur ke huruf depannya sambil dengung sekitar 2 harakat. Kalau nun mati ketemu Wau atau Ya dan menyambung tanpa spasi, itu jadi Idzhar Wajib, dibaca jelas tanpa dengung.',ex:'<span style="color:#9333ea;font-weight:800">فَمَنْ يَعْمَلْ</span> مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ'},
+{id:'bilaghunnah',nama:'Idgham Bilaghunnah',warna:'#9ca3af',s:104,a:1,txt:'Nun mati atau tanwin bertemu Lam atau Ra. Nun atau tanwinnya dilebur ke huruf depannya tanpa dengung, ditahan sekitar 1 sampai 2 harakat lalu huruf depannya disebut jelas.',ex:'<span style="color:#6b7280;font-weight:800">وَيْلٌ لِكُلِّ</span> هُمَزَةٍ لُمَزَةٍ'},
+{id:'mitslain',nama:'Idgham Mitslain (Mimi)',warna:'#a3b81c',s:83,a:14,txt:'Mim mati bertemu Mim berharakat. Mim matinya dilebur sambil dengung sekitar 2 harakat, lalu mim yang berharakat disebut jelas.',ex:'رَانَ عَلَىٰ قُلُوبِهِمْ <span style="color:#84cc16;font-weight:800">مَا</span> كَانُوا يَكْسِبُونَ'},
+{id:'iqlab',nama:'Iqlab',warna:'#0284c7',s:2,a:10,txt:'Nun mati atau tanwin bertemu Ba. Bunyi nun atau tanwin diganti jadi mim mati, ditahan sekitar 2 harakat, baru Ba nya disebut. Di sebagian mushaf ada mim kecil di antaranya, ada juga yang tidak menulisnya.',ex:'أَلِيمٌ <span style="color:#0284c7;font-weight:800">بِمَا</span> كَانُوا يَكْذِبُونَ'},
+{id:'ikhfa',nama:'Ikhfa',warna:'#dc2626',s:2,a:28,txt:'Nun mati atau tanwin bertemu 15 huruf Ikhfa, yaitu Ta, Tsa, Jim, Dal, Dzal, Zai, Sin, Syin, Shad, Dhad, Tha, Zha, Fa, Qaf, dan Kaf. Bunyinya samar seperti NG, ditahan sekitar 2 harakat. Terbagi Ikhfa Aqrob dekat hurufnya Ta, Tha, Dal, Ikhfa Ausath pertengahan 10 huruf sisanya, dan Ikhfa Abad jauh hurufnya Qaf dan Kaf.',ex:'وَكُنْتُمْ <span style="color:#dc2626;font-weight:800">أَمْوَاتًا فَ</span>أَحْيَاكُمْ'},
+{id:'syafawi',nama:'Ikhfa Syafawi',warna:'#ec4899',s:88,a:22,txt:'Mim mati bertemu Ba. Mim matinya dibaca samar sambil bibir agak rapat, lalu Ba disebut. Ini khusus untuk Mim, bukan Nun.',ex:'لَسْتَ عَلَيْهِمْ <span style="color:#ec4899;font-weight:800">بِ</span>مُصَيْطِرٍ'},
+{id:'qalqalah',nama:'Qalqalah',warna:'#16a34a',s:96,a:2,txt:'Kalau salah satu dari 5 huruf Qalqalah, yaitu Qaf, Tha, Ba, Jim, Dal, dalam keadaan mati atau sukun, bunyinya memantul. Di tengah kalimat disebut Qalqalah Sughra, kecil. Kalau berhenti karena waqaf atau di akhir ayat disebut Qalqalah Kubra, besar.',ex:'اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِيْ <span style="color:#16a34a;font-weight:800">خَلَقَ</span>'}
+];
+function playContoh(s,a){
+ let ed=QORI[ST.qori]||'ar.alafasy';
+ let au=new Audio('https://cdn.islamic.network/quran/audio/128/'+ed+'/'+globalAyat(s,a)+'.mp3');
+ au.onerror=function(){let b=new Audio('https://cdn.islamic.network/quran/audio/128/ar.alafasy/'+globalAyat(s,a)+'.mp3');b.play().catch(function(){alert('Audio contoh butuh internet')})};
+ au.play().catch(function(){au.onerror()});
+}
+tajwidBody.innerHTML=RULES.map(function(r){
+ let on=ST.tj[r.id]!==false;
+ return '<div class="tjHead" style="background:'+r.warna+'"><span>'+r.nama+'</span><span class="tjSw '+(on?'':'off')+'" data-id="'+r.id+'">'+(on?'ON':'OFF')+'</span></div>'+
+ '<div class="tjBody">'+r.txt+'</div>'+
+ '<div class="tjEx">'+r.ex+' <button onclick="playContoh('+r.s+','+r.a+')" style="background:none;border:0;font-size:22px;cursor:pointer">🔊</button></div>';
+}).join('');
+document.querySelectorAll('.tjSw').forEach(function(el){
+ el.onclick=function(){let id=el.dataset.id;ST.tj[id]=!ST.tj[id];el.textContent=ST.tj[id]?'ON':'OFF';el.classList.toggle('off',!ST.tj[id]);simpanST()};
+});
+
+// Audio Manager
+let AM_AUDIO=new Audio(),AM_CUR=null,AM_IDX=0,AM_TRACKS=[];
+function amKey(n){return ST.qori+'_'+n}
+function amDlList(){return JSON.parse(localStorage.tb_adl||'[]')}
+function amUrl(g){return 'https://cdn.islamic.network/quran/audio/128/'+(QORI[ST.qori]||'ar.alafasy')+'/'+g+'.mp3'}
+function renderAm(){
+ $('amQoriName').textContent=ST.qori;
+ if(!S.length){amList.innerHTML='<div class="card">Memuat daftar surat...</div>';loadSurah();let iv=setInterval(function(){if(S.length){clearInterval(iv);renderAm()}},600);return}
+ let dl=amDlList();
+ amList.innerHTML=S.map(function(s){
+  let done=dl.indexOf(amKey(s.nomor))>-1;
+  return '<div class="amRow"><button class="amDl" id="amDl'+s.nomor+'" onclick="amDlBtn('+s.nomor+')" style="background:'+(done?'#0f766e':'#fff')+';color:'+(done?'#fff':'#333')+';border-color:'+(done?'#0f766e':'#333')+'">'+(done?'▶':'⬇')+'</button>'+
+  '<div style="flex:1;cursor:pointer" onclick="playAm('+s.nomor+')"><b style="font-size:19px;font-weight:500">'+s.nomor+'. '+s.namaLatin+'</b><br><small id="amSt'+s.nomor+'" style="color:#888;font-size:14px">'+(done?'Sudah terunduh':'Belum terunduh')+'</small></div>'+
+  '<input type="checkbox" class="amCb" value="'+s.nomor+'" style="width:26px;height:26px;accent-color:#0f766e"></div>';
+ }).join('');
+}
+amAll.onchange=function(){document.querySelectorAll('.amCb').forEach(function(c){c.checked=amAll.checked})};
+async function downloadAm(n){
+ let st=$('amSt'+n); let total=JML_ARR[n-1]; let start=globalAyat(n,1);
+ try{
+  let cache=await caches.open('audio-quran-v1');
+  for(let i=0;i<total;i++){
+   if(st)st.textContent='Mengunduh '+(i+1)+'/'+total;
+   let url=amUrl(start+i);
+   let res=await fetch(url); if(!res.ok)throw 0;
+   await cache.put(url,res.clone());
+  }
+  let dl=amDlList(); if(dl.indexOf(amKey(n))<0)dl.push(amKey(n));
+  localStorage.tb_adl=JSON.stringify(dl); renderAm(); return true;
+ }catch(e){
+  if(st)st.textContent='Belum terunduh';
+  modal('Download Audio','Download gagal, cek internet kamu ya. Coba lagi sebentar lagi.','OK');
+  return false;
+ }
+}
+function amDlBtn(n){if(amDlList().indexOf(amKey(n))>-1)playAm(n);else downloadAm(n)}
+function playTrack(){
+ AM_AUDIO.src=amUrl(AM_TRACKS[AM_IDX]);
+ AM_AUDIO.play().catch(function(){modal('Audio Murattal','Audio gagal diputar, cek internet kamu ya.','OK')});
+ let s=S.find(function(x){return x.nomor==AM_CUR});
+ amNow.textContent=AM_CUR+'. '+(s?s.namaLatin:'')+' • Ayat '+(AM_IDX+1)+'/'+AM_TRACKS.length;
+ amPlayBtn.textContent='⏸'; amPlayer.style.display='flex';
+}
+function playAm(n){
+ AM_CUR=n; AM_IDX=0; AM_TRACKS=[];
+ for(let i=1;i<=JML_ARR[n-1];i++)AM_TRACKS.push(globalAyat(n,i));
+ playTrack();
+}
+AM_AUDIO.onended=function(){AM_IDX++;if(AM_IDX<AM_TRACKS.length)playTrack();else{amPlayer.style.display='none'}};
+amPlayBtn.onclick=function(){if(AM_AUDIO.paused){AM_AUDIO.play();amPlayBtn.textContent='⏸'}else{AM_AUDIO.pause();amPlayBtn.textContent='▶'}};
+amCloseBtn.onclick=function(){AM_AUDIO.pause();AM_AUDIO.currentTime=0;amPlayer.style.display='none'};
+async function downloadTerpilih(){
+ let pilih=[...document.querySelectorAll('.amCb:checked')].map(function(c){return +c.value});
+ if(!pilih.length)return modal('Audio Manager','Centang dulu surat yang mau diunduh ya.','OK');
+ for(let n of pilih){if(amDlList().indexOf(amKey(n))<0)await downloadAm(n)}
+ renderAm();
+}
+async function hapusAm(){
+ let pilih=[...document.querySelectorAll('.amCb:checked')].map(function(c){return +c.value});
+ if(!pilih.length)return modal('Audio Manager','Centang dulu audio yang mau dihapus ya.','OK');
+ modal('Hapus Audio','Hapus '+pilih.length+' audio dari cache browser?','Hapus',async function(){
+  let dl=amDlList(); let cache=await caches.open('audio-quran-v1').catch(function(){return null});
+  for(let n of pilih){
+   dl=dl.filter(function(x){return x.split('_').pop()!=String(n)});
+   if(cache)for(let i=1;i<=JML_ARR[n-1];i++)await cache.delete(amUrl(globalAyat(n,i)));
+  }
+  localStorage.tb_adl=JSON.stringify(dl); renderAm();
+ });
+}
+
+// jam dan tanggal
+setInterval(function(){
+ let d=new Date(),s=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ jam.textContent=d.toLocaleTimeString('id-ID'); tgl.textContent=s; tgl2.textContent=s;
+},1000);
+applyST(); loadJadwal();
+</script>
+</body><script>
+// pasang manifest dan service worker
+let lk=document.createElement('link');lk.rel='manifest';lk.href='manifest.webmanifest';document.head.appendChild(lk);
+let tm=document.createElement('meta');tm.name='theme-color';tm.content='#174a44';document.head.appendChild(tm);
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+
+// cache-first untuk API, biar habis diunduh bisa dibuka offline
+const _fetchAsli=window.fetch;
+window.fetch=function(input,init){
+ let url=typeof input==='string'?input:(input&&input.url)||'';
+ if(!window.caches||!/equran|aladhan|islamic\.network|unsplash/.test(url)||(init&&init.method&&init.method!=='GET'))return _fetchAsli(input,init);
+ return caches.open('app-islam-v1').then(function(cache){
+  return cache.match(url).then(function(hit){
+   if(hit)return hit;
+   return _fetchAsli(input,init).then(function(res){if(res.ok)cache.put(url,res.clone());return res});
+  });
+ }).catch(function(){return _fetchAsli(input,init)});
+};
+
+// versi Play Store: Premium dan Google disembunyiin dulu sampai bayar dan login beneran siap
+let premBtn=document.querySelector('.premium'); if(premBtn)premBtn.style.display='none';
+let rowPrem=document.getElementById('rowPremium'); if(rowPrem)rowPrem.style.display='none';
+document.querySelectorAll('#tBookmark button').forEach(function(b){
+ if(b.textContent.indexOf('Google')>-1){
+  b.innerHTML='Segera Hadir';
+  b.onclick=function(){modal('Masuk ke Aplikasi','Login akun cloud belum aktif. Untuk sekarang Terakhir Baca dan Bookmark tersimpan aman di HP kamu sendiri.','OK')};
+ }
+});
+rowRating.onclick=function(){modal('Beri Rating','Rating tersedia setelah aplikasi ini terbit di Play Store. Terima kasih sudah pakai aplikasi ini ya.','OK')};
+
+// tombol Mode Offline di Pengaturan
+document.getElementById('pengaturan').insertAdjacentHTML('beforeend',
+'<div class="sec">Mode Offline</div>'+
+'<div class="prow" id="offQuran"><b>Unduh Semua Qur\'an</b><small>Butuh internet, habis itu bisa dibaca offline</small></div>'+
+'<div class="prow" id="offJadwal"><b>Unduh Jadwal 30 Hari</b><small>Jadwal Karawang untuk 30 hari ke depan</small></div>'+
+'<div class="prow" style="cursor:default"><b>Penyimpanan Offline</b><small id="offStatus">Memuat...</small></div>');
+function tampilStorage(){
+ if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){
+  offStatus.textContent='Terpakai sekitar '+Math.round((e.usage||0)/1048576)+' MB dari kuota browser';
+ });
+}
+offQuran.onclick=async function(){
+ modal('Mode Offline','Mengunduh Qur\'an 0/114...','OK');
+ for(let n=1;n<=114;n++){
+  document.getElementById('mB').textContent='Mengunduh Qur\'an '+n+'/114, jangan tutup halaman ini ya...';
+  try{await fetch('https://equran.id/api/v2/surat/'+n)}catch(e){}
+ }
+ try{await fetch('https://equran.id/api/v2/surat')}catch(e){}
+ document.getElementById('mB').textContent='Selesai. Sekarang semua surat bisa dibuka offline.';
+ tampilStorage();
+};
+offJadwal.onclick=async function(){
+ modal('Mode Offline','Mengunduh jadwal 0/30...','OK');
+ for(let i=0;i<30;i++){
+  let d=new Date(); d.setDate(d.getDate()+i);
+  let t=String(d.getDate()).padStart(2,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+d.getFullYear();
+  document.getElementById('mB').textContent='Mengunduh jadwal '+t+' ('+(i+1)+'/30)...';
+  try{await fetch('https://api.aladhan.com/v1/timingsByCity/'+t+'?city=Karawang&country=Indonesia&method=20')}catch(e){}
+ }
+ document.getElementById('mB').textContent='Selesai. Jadwal Karawang 30 hari bisa dibuka offline.';
+ tampilStorage();
+};
+tampilStorage();
+</script><script>
+(function(){
+// Premium tetap tampil, tapi jadi Segera Hadir
+var pb=document.querySelector('.premium'); if(pb)pb.style.display='';
+var rp=document.getElementById('rowPremium'); if(rp)rp.style.display='';
+document.querySelectorAll('.premBtn').forEach(function(b,i){
+ if(i===0){
+  b.innerHTML='Premium Segera Hadir<small>Fitur premium sedang disiapkan ya.</small>';
+  b.onclick=function(){modal('Premium','Premium segera hadir. Terima kasih sudah menunggu ya.','OK')};
+ }else{
+  b.style.display='none';
+ }
+});
+
+// Tombol Google diganti
+document.querySelectorAll('#tBookmark button').forEach(function(b){
+ if(b.textContent.indexOf('Google')>-1){
+  b.innerHTML='Segera Hadir';
+  b.onclick=function(){modal('Masuk ke Aplikasi','Login akun cloud belum aktif. Untuk sekarang Terakhir Baca dan Bookmark tersimpan aman di HP kamu sendiri.','OK')};
+ }
+});
+
+// Rating gak pakai link contoh
+var rr=document.getElementById('rowRating');
+if(rr)rr.onclick=function(){modal('Beri Rating','Rating tersedia setelah aplikasi ini terbit di Play Store. Terima kasih sudah pakai aplikasi ini ya.','OK')};
+
+// Download audio dimatiin, jadi putar aja
+window.amDlBtn=function(n){playAm(n)};
+window.downloadAm=function(){modal('Audio Murattal','Audio hanya diputar, tidak diunduh dan disimpan permanen.','OK');return Promise.resolve(false)};
+window.downloadTerpilih=function(){modal('Audio Murattal','Download audio dimatikan. Tap nama suratnya untuk memutar.','OK')};
+var amBtns=document.querySelectorAll('#audioMgr .head button');
+if(amBtns[2])amBtns[2].style.display='none';
+})();
+</script></html>
